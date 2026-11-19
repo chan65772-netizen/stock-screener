@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Screener — US Stocks</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">
+      <span class="logo-icon">📈</span>
+      <div>
+        <h1>US Stock Screener</h1>
+        <p class="subtitle">美股漲跌色碼清單 · 免費篩選</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="search-box">
+        <input id="search" type="text" placeholder="搜尋標的 / 名称...">
+      </div>
+      <div class="sort-box">
+        <select id="sort_by">
+          <option value="change_pct">漲跌幅 %</option>
+          <option value="price">現價</option>
+          <option value="market Cap">市值</option>
+          <option value="pe">P/E</option>
+          <option value="volume">成交量</option>
+        </select>
+        <button id="sort_order" class="sort-order-btn">降序</button>
+      </div>
+      <div class="refresh-box">
+        <button id="refresh" class="btn">重新整理</button>
+        <span id="last_updated" class="muted"></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="status" class="status">載入中…</div>
+    <div class="table-wrapper">
+      <table id="stock_table">
+        <thead>
+          <tr>
+            <th data-sort="symbol">標的</th>
+            <th data-sort="name">名稱</th>
+            <th data-sort="price">現價</th>
+            <th data-sort="change_pct">漲跌 %</th>
+            <th data-sort="market Cap">市值</th>
+            <th data-sort="pe">P/E</th>
+            <th data-sort="volume">成交量</th>
+            <th data-sort="fifty_two_week_high">52週高</th>
+            <th data-sort="fifty_two_week_low">52週低</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="empty" class="empty">沒有符合條件的股票</div>
+    </div>
+    <div id="error" class="error"></div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
