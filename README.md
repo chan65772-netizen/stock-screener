@@ -18,6 +18,14 @@ python app.py
 
 打開瀏覽器：`http://localhost:5000`
 
+## 測試
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+測試不需要網路：`tests/test_app.py` 會用假的 `yfinance` 模組取代真實套件。
+
 ## API
 
 | 端點 | 說明 |
