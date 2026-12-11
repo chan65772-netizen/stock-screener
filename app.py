@@ -34,7 +34,7 @@ DEFAULT_SYMBOLS = [
     "GD", "GE", "GEHC", "GIS", "GLW", "GWW", "HAL", "HAS", "HCA", "HES",
     "HON", "IBM", "INTC", "INTU", "IP", "JNJ", "KMB", "LLY", "LMT",
     "LOW", "MCO", "MDT", "MGM", "MMM", "MO", "MRK", "MS", "NDAQ", "NEE",
-    "NFLX", "NKE", "NSC", "NVR", "OKC", "OKE", "ORCL", "PAYX", "PCG",
+    "NKE", "NSC", "NVR", "OKC", "OKE", "ORCL", "PAYX", "PCG",
     "PEP", "PFE", "PH", "PYPL", "QCOM", "RRC", "RTN", "SBUX", "SLB",
     "SNA", "SOLV", "SPGI", "SWK", "SYK", "T", "TDG", "TDY", "TMO", "TRV",
     "UAL", "UPS", "UTX", "VFC", "VLO", "VRSN", "VZ", "WAB", "WBA", "WHR",
@@ -99,9 +99,13 @@ def _fetch_all(symbols: list[str]) -> list[dict]:
     return results
 
 
-def _get_cached_data(symbols: list[str]) -> list[dict]:
+def _get_cached_data(symbols: list[str], force_refresh: bool = False) -> list[dict]:
     now = time.time()
-    if _stock_cache["data"] is not None and now - _stock_cache["timestamp"] < STOCKS_CACHE_TTL:
+    if (
+        not force_refresh
+        and _stock_cache["data"] is not None
+        and now - _stock_cache["timestamp"] < STOCKS_CACHE_TTL
+    ):
         return _stock_cache["data"]
     data = _fetch_all(symbols)
     _stock_cache["data"] = data
@@ -129,7 +133,7 @@ def api_stocks():
     refresh = request.args.get("refresh") == "1"
 
     symbols = _stock_cache["symbols"]
-    data = _get_cached_data(symbols)
+    data = _get_cached_data(symbols, force_refresh=refresh)
 
     # 過濾：篩掉無法取得數據的標的
     data = [d for d in data if d.get("price") is not None]
@@ -150,7 +154,8 @@ def api_stocks():
 
     return jsonify({
         "symbols": symbols,
-        "updated": int(time.time()),
+        # 資料的實際取得時間（快取命中時為快取時間，而非本次請求時間）
+        "updated": int(_stock_cache["timestamp"]),
         "count": len(clean),
         "results": clean,
     })
